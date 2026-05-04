@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Valmieras tehnikums - Profesionālā izglītība nākotnei. Praktiskās iemaņas un reālas karjeras iespējas.">
+    <title>Valmieras tehnikums | Profesionālā izglītība nākotnei</title>
+
+    <!-- Google Fonts: Inter & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --white: #FFFFFF;
+            --orange: #FF6A00;
+            --orange-hover: #FF7A1A;
+            --orange-light: #FFF3E8;
+            --gray-bg: #F5F5F5;
+            --gray-border: #E8E8E8;
+            --text-primary: #1A1A1A;
+            --text-secondary: #555555;
+            --text-muted: #777777;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.10);
+            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.12);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --max-width: 1200px;
+            --nav-height: 72px;
+            --transition: 0.3s ease;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-height);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            background: var(--white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid transparent;
+            transition: all var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.97);
+            border-bottom: 1px solid var(--gray-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        .nav-logo .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--orange);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 800;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            padding: 10px 18px;
+            border-radius: 24px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            transition: all var(--transition);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--orange);
+            background: var(--orange-light);
+        }
+
+        .nav-links a.nav-cta {
+            background: var(--orange);
+            color: var(--white);
+            font-weight: 600;
+            padding: 10px 22px;
+            border-radius: 24px;
+        }
+
+        .nav-links a.nav-cta:hover {
+            background: var(--orange-hover);
+            color: var(--white);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 26px;
+            height: 2.5px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: all var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ========== PAGE SYSTEM ========== */
+        .page {
+            display: none;
+            padding-top: var(--nav-height);
+            animation: fadeSlideIn 0.45s ease forwards;
+        }
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== SECTIONS ========== */
+        section {
+            padding: 80px 0;
+        }
+
+        section.section-gray {
+            background: var(--gray-bg);
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--orange);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 60px 0 80px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFFAF5 100%);
+            text-align: center;
+        }
+
+        .hero .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--orange-light);
+            color: var(--orange);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 8px 18px;
+            border-radius: 24px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            max-width: 750px;
+            margin-bottom: 18px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 520px;
+            margin-bottom: 36px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 28px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition);
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--orange);
+            color: var(--white);
+        }
+        .btn-primary:hover {
+            background: var(--orange-hover);
+            box-shadow: 0 6px 24px rgba(255, 106, 0, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--orange);
+            border: 2px solid var(--orange);
+        }
+        .btn-outline:hover {
+            background: var(--orange-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-sm {
+            padding: 8px 18px;
+            font-size: 0.9rem;
+            border-radius: 20px;
+        }
+
+        /* About Snapshot */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            background: var(--gray-bg);
+            border-radius: var(--radius-lg);
+            height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .about-image .placeholder-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: linear-gradient(135deg, #e8e8e8 0%, #d5d5d5 50%, #e0e0e0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 5rem;
+        }
+
+        .about-image .img-overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+        }
+
+        .about-text h3 {
+            font-size: 1.6rem;
+            margin-bottom: 14px;
+        }
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .about-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        .about-features span {
+            background: var(--orange-light);
+            color: var(--orange);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 28px 24px;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            border: 1px solid var(--gray-border);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+            border-color: #ddd;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-sm);
+            background: var(--orange-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            flex-grow: 1;
+        }
+        .card .card-link {
+            color: var(--orange);
+            font-weight: 600;
+            font-size: 0.9rem;
+            align-self: flex-start;
+        }
+        .card .card-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Features / Advantages */
+        .features-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-block {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        .feature-block .feature-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--orange-light);
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+        .feature-block h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        .feature-block p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* News */
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .news-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 20px 24px;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-border);
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+        .news-item:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateX(4px);
+        }
+        .news-date {
+            background: var(--orange);
+            color: var(--white);
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-align: center;
+            flex-shrink: 0;
+            min-width: 60px;
+        }
+        .news-item h4 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .news-item p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--orange);
+            color: var(--white);
+            text-align: center;
+            padding: 70px 0;
+            border-radius: 0;
+        }
+        .cta-section h2 {
+            color: var(--white);
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.05rem;
+            margin-bottom: 28px;
+        }
+        .cta-section .btn {
+            background: var(--white);
+            color: var(--orange);
+            font-weight: 700;
+        }
+        .cta-section .btn:hover {
+            background: #fff;
+            box-shadow: 0 6px 28px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: #1A1A1A;
+            color: #ccc;
+            padding: 50px 0 30px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        .footer h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 14px;
+        }
+        .footer p,
+        .footer a {
+            color: #aaa;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .footer a:hover {
+            color: var(--orange);
+        }
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        /* ========== INFO PAGE ========== */
+        .info-hero {
+            background: var(--gray-bg);
+            padding: 50px 0 40px;
+            text-align: center;
+        }
+        .info-hero h1 {
+            font-size: 2.6rem;
+        }
+        .info-hero p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .program-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-border);
+            margin-bottom: 20px;
+            transition: all var(--transition);
+        }
+        .program-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: #ddd;
+        }
+        .program-card h3 {
+            color: var(--orange);
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+        }
+        .program-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .program-meta span {
+            background: var(--gray-bg);
+            padding: 5px 12px;
+            border-radius: 14px;
+        }
+        .program-details {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .program-details .tag {
+            background: var(--orange-light);
+            color: var(--orange);
+            padding: 5px 12px;
+            border-radius: 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* ========== CONTACT PAGE ========== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        .contact-info-block {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .contact-info-block .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--orange-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .contact-info-block h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+        .contact-info-block p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .map-container {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            width: 100%;
+            height: 300px;
+            margin-top: 20px;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-border);
+        }
+        .contact-form h3 {
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--gray-border);
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color var(--transition);
+            resize: vertical;
+            background: var(--white);
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        .form-group textarea {
+            min-height: 120px;
+        }
+        .form-success {
+            display: none;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            margin-top: 12px;
+        }
+        .form-success.show {
+            display: block;
+        }
+
+        .working-hours {
+            background: var(--gray-bg);
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            margin-top: 20px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .about-image {
+                height: 280px;
+                order: -1;
+            }
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .features-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                max-width: 320px;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                padding: 90px 30px 30px;
+                gap: 4px;
+                box-shadow: var(--shadow-lg);
+                transition: right var(--transition);
+                z-index: 999;
+            }
+            .nav-links.open {
+                right: 0;
+            }
+            .nav-links a {
+                display: block;
+                padding: 14px 18px;
+                font-size: 1rem;
+                border-radius: 12px;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .features-row {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .btn {
+                padding: 12px 22px;
+                font-size: 0.9rem;
+            }
+            section {
+                padding: 50px 0;
+            }
+            .cta-section h2 {
+                font-size: 1.6rem;
+            }
+            .contact-form {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .hero-buttons .btn {
+                width: 100%;
+            }
+        }
+
+        /* Mobile overlay */
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 998;
+        }
+        .mobile-overlay.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a class="nav-logo" href="#" onclick="navigateTo('home')">
+                <span class="logo-icon">VT</span>
+                Valmieras tehnikums
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a onclick="navigateTo('home')" class="active" data-page="home">Sākums</a>
+                <a onclick="navigateTo('info')" data-page="info">Programmas</a>
+                <a onclick="navigateTo('contact')" data-page="contact">Kontakti</a>
+                <a onclick="navigateTo('contact')" class="nav-cta">Sazināties</a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Izvēlne">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <div class="page active" id="page-home">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container">
+                <span class="hero-badge">🎓 Valmieras tehnikums</span>
+                <h1>Profesionālā izglītība nākotnei</h1>
+                <p>Praktiskās iemaņas + reālas karjeras iespējas. Apvienojam profesionālo un vidējo izglītību, fokusējoties uz darba tirgū pieprasītām prasmēm.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="navigateTo('info')">Programmas</button>
+                    <button class="btn btn-outline" onclick="navigateTo('contact')">Sazināties</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Snapshot -->
+        <section class="section-gray">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <span class="section-label">Par mums</span>
+                        <h2 class="section-title">Mūsdienīga izglītība ar skatu nākotnē</h2>
+                        <p>Valmieras tehnikums apvieno profesionālo izglītību ar vidējo izglītību, sagatavojot audzēkņus reālām darba iespējām un tālākizglītībai. Mūsu mērķis ir nodrošināt praktiskas iemaņas, kas atbilst mūsdienu darba tirgus prasībām.</p>
+                        <p>Mācību vide ir moderna, praktiska un orientēta uz karjeru — ar jaunākajām tehnoloģijām un pieredzējušiem pasniedzējiem.</p>
+                        <div class="about-features">
+                            <span>🏗️ Modernas laboratorijas</span>
+                            <span>🌍 Erasmus+</span>
+                            <span>🏆 Konkursi</span>
+                            <span>💼 Prakse</span>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <div class="placeholder-img" style="background: linear-gradient(135deg, #e0e0e0 0%, #c8c8c8 40%, #dcdcdc 70%, #e5e5e5 100%); display: flex; align-items: center; justify-content: center; font-size: 6rem; color: #b0b0b0; border-radius: var(--radius-lg);">
+                            🏫
+                        </div>
+                        <span class="img-overlay">📸 Mācību laboratorija</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Study Fields -->
+        <section>
+            <div class="container">
+                <span class="section-label">Studiju virzieni</span>
+                <h2 class="section-title">Izvēlies savu nākotnes profesiju</h2>
+                <p class="section-subtitle">Piedāvājam daudzveidīgas programmas, kas atbilst darba tirgus pieprasījumam.</p>
+                <div class="cards-grid">
+                    <div class="card" onclick="navigateTo('info')">
+                        <div class="card-icon">⚙️</div>
+                        <h3>Mehatronika</h3>
+                        <p>Apgūsti mehānikas, elektronikas un IT integrētas sistēmas — pieprasīta specialitāte rūpniecībā.</p>
+                        <span class="card-link">Uzzināt vairāk →</span>
+                    </div>
+                    <div class="card" onclick="navigateTo('info')">
+                        <div class="card-icon">💻</div>
+                        <h3>Programmēšana</h3>
+                        <p>Programmatūras izstrādes pamati, praktiska kodēšana un ceļš uz junior izstrādātāja karjeru.</p>
+                        <span class="card-link">Uzzināt vairāk →</span>
+                    </div>
+                    <div class="card" onclick="navigateTo('info')">
+                        <div class="card-icon">⚡</div>
+                        <h3>Enerģētika</h3>
+                        <p>Elektroenerģijas sistēmas, atjaunojamā enerģija un viedie tīkli — nākotnes nozare.</p>
+                        <span class="card-link">Uzzināt vairāk →</span>
+                    </div>
+                    <div class="card" onclick="navigateTo('info')">
+                        <div class="card-icon">🚛</div>
+                        <h3>Loģistika</h3>
+                        <p>Piegādes ķēžu vadība, noliktavu pārvaldība un transporta loģistikas pamati.</p>
+                        <span class="card-link">Uzzināt vairāk →</span>
+                    </div>
+                    <div class="card" onclick="navigateTo('info')">
+                        <div class="card-icon">🍞</div>
+                        <h3>Pārtikas ražošana</h3>
+                        <p>Pārtikas tehnoloģijas, kvalitātes kontrole un ražošanas procesu vadība.</p>
+                        <span class="card-link">Uzzināt vairāk →</span>
+                    </div>
+                    <div class="card" style="background: var(--orange-light); border-color: transparent; display: flex; align-items: center; justify-content: center; text-align: center;">
+                        <div>
+                            <div style="font-size: 1.4rem; font-weight: 700; color: var(--orange);">Vai zini, ko vēlies studēt?</div>
+                            <button class="btn btn-primary btn-sm" style="margin-top:12px;" onclick="navigateTo('contact')">Sazinies ar mums</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Facilities / Advantages -->
+        <section class="section-gray">
+            <div class="container">
+                <span class="section-label">Priekšrocības</span>
+                <h2 class="section-title">Kāpēc izvēlēties mūs?</h2>
+                <p class="section-subtitle">Mūsdienīga infrastruktūra un starptautiskas iespējas.</p>
+                <div class="features-row">
+                    <div class="feature-block">
+                        <div class="feature-icon">🔬</div>
+                        <h4>Modernas laboratorijas</h4>
+                        <p>Metālapstrādes, VR apmācību un praktiskās darbnīcas ar jaunākajām tehnoloģijām.</p>
+                    </div>
+                    <div class="feature-block">
+                        <div class="feature-icon">🌍</div>
+                        <h4>Erasmus+ iespējas</h4>
+                        <p>Starptautiskas mobilitātes programmas, prakse ārvalstīs un kultūras apmaiņa.</p>
+                    </div>
+                    <div class="feature-block">
+                        <div class="feature-icon">🏆</div>
+                        <h4>Konkursi un prakse</h4>
+                        <p>SkillsLatvia pasākumi, profesionālie konkursi un cieša sadarbība ar darba devējiem.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News -->
+        <section>
+            <div class="container">
+                <span class="section-label">Aktualitātes</span>
+                <h2 class="section-title">Jaunumi un notikumi</h2>
+                <div class="news-list">
+                    <div class="news-item">
+                        <span class="news-date">15.05.</span>
+                        <div>
+                            <h4>SkillsLatvia 2026 — Valmieras tehnikuma audzēkņi izcīna godalgas</h4>
+                            <p>Mūsu audzēkņi veiksmīgi startējuši nacionālajā profesionālo prasmju konkursā.</p>
+                        </div>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-date">02.04.</span>
+                        <div>
+                            <h4>Erasmus+ mobilitāte — studenti dodas uz Spāniju</h4>
+                            <p>Pieci audzēkņi uzsāk trīs nedēļu praksi Barselonas uzņēmumos.</p>
+                        </div>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-date">20.03.</span>
+                        <div>
+                            <h4>Atvērto durvju diena — iepazīsti mūsu laboratorijas</h4>
+                            <p>Aicinām topošos audzēkņus un viņu vecākus iepazīt mācību vidi klātienē.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <div class="container">
+                <h2>Sāc savu profesionālo ceļu jau šodien</h2>
+                <p>Piesakies konsultācijai vai uzzini vairāk par uzņemšanas nosacījumiem.</p>
+                <button class="btn" onclick="navigateTo('contact')">Sazināties ar mums</button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div>
+                        <h4>Valmieras tehnikums</h4>
+                        <p>Profesionālā izglītība nākotnei — praktiskas iemaņas, reālas karjeras iespējas.</p>
+                    </div>
+                    <div>
+                        <h4>Ātrās saites</h4>
+                        <a onclick="navigateTo('home')">Sākums</a>
+                        <a onclick="navigateTo('info')">Programmas</a>
+                        <a onclick="navigateTo('contact')">Kontakti</a>
+                    </div>
+                    <div>
+                        <h4>Kontakti</h4>
+                        <p>📍 Vadu iela 3, Valmiera, LV-4201</p>
+                        <p>📞 +371 29009990</p>
+                        <p>✉️ skola@valmierastehnikums.lv</p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    &copy; 2026 Valmieras tehnikums. Visas tiesības aizsargātas.
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== INFO PAGE ==================== -->
+    <div class="page" id="page-info">
+        <section class="info-hero">
+            <div class="container">
+                <span class="section-label">Programmas</span>
+                <h1>Studiju iespējas</h1>
+                <p>Detalizēta informācija par programmām, ilgumu un karjeras iespējām.</p>
+            </div>
+        </section>
+
+        <!-- About School -->
+        <section>
+            <div class="container">
+                <h2 class="section-title">Par skolu</h2>
+                <p class="section-subtitle">Mūsu misija ir sagatavot audzēkņus reālam darbam un tālākai izglītībai. Vide ir moderna, praktiska un orientēta uz karjeru.</p>
+                <p style="color: var(--text-secondary); max-width: 700px;">Valmieras tehnikums piedāvā unikālu iespēju iegūt gan profesionālo, gan vidējo izglītību vienuviet. Mēs fokusējamies uz darba tirgū pieprasītām prasmēm, nodrošinot audzēkņiem konkurētspēju nākotnes ekonomikā.</p>
+            </div>
+        </section>
+
+        <!-- Programs List -->
+        <section class="section-gray">
+            <div class="container">
+                <h2 class="section-title">Pieejamās programmas</h2>
+                <p class="section-subtitle">Izvēlies sev piemērotāko virzienu.</p>
+
+                <div class="program-card">
+                    <h3>⚙️ Mehatronikas tehniķis</h3>
+                    <div class="program-meta">
+                        <span>⏱️ Ilgums: 4 gadi</span>
+                        <span>📜 Kvalifikācija: tehniķis</span>
+                    </div>
+                    <p>Mehānikas, elektronikas un programmēšanas integrācija. Apgūsi automatizēto sistēmu uzturēšanu, diagnostiku un programmēšanu.</p>
+                    <div class="program-details">
+                        <span class="tag">Rūpniecības automatizācija</span>
+                        <span class="tag">Robotu sistēmas</span>
+                        <span class="tag">Karjera: mehatronikas inženieris</span>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <h3>💻 Programmēšanas tehniķis</h3>
+                    <div class="program-meta">
+                        <span>⏱️ Ilgums: 4 gadi</span>
+                        <span>📜 Kvalifikācija: programmēšanas tehniķis</span>
+                    </div>
+                    <p>Programmatūras izstrādes pamati, praktiska kodēšana dažādās vidēs, datubāzu pārvaldība un tīmekļa izstrāde.</p>
+                    <div class="program-details">
+                        <span class="tag">Web izstrāde</span>
+                        <span class="tag">Datu bāzes</span>
+                        <span class="tag">Karjera: junior izstrādātājs</span>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <h3>⚡ Enerģētikas tehniķis</h3>
+                    <div class="program-meta">
+                        <span>⏱️ Ilgums: 4 gadi</span>
+                        <span>📜 Kvalifikācija: enerģētikas tehniķis</span>
+                    </div>
+                    <p>Elektroenerģijas sistēmu projektēšana, atjaunojamās enerģijas tehnoloģijas un viedo tīklu pārvaldība.</p>
+                    <div class="program-details">
+                        <span class="tag">Saules enerģija</span>
+                        <span class="tag">Elektrosistēmas</span>
+                        <span class="tag">Karjera: enerģētiķis</span>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <h3>🚛 Loģistikas speciālists</h3>
+                    <div class="program-meta">
+                        <span>⏱️ Ilgums: 3 gadi</span>
+                        <span>📜 Kvalifikācija: loģistikas speciālists</span>
+                    </div>
+                    <p>Piegādes ķēžu vadība, transporta loģistika, noliktavu pārvaldība un krājumu optimizācija.</p>
+                    <div class="program-details">
+                        <span class="tag">Piegādes ķēde</span>
+                        <span class="tag">Noliktavas vadība</span>
+                        <span class="tag">Karjera: loģistikas menedžeris</span>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <h3>🍞 Pārtikas ražošanas tehniķis</h3>
+                    <div class="program-meta">
+                        <span>⏱️ Ilgums: 3 gadi</span>
+                        <span>📜 Kvalifikācija: pārtikas tehniķis</span>
+                    </div>
+                    <p>Pārtikas tehnoloģiju procesi, kvalitātes kontrole, pārtikas drošība un ražošanas vadība.</p>
+                    <div class="program-details">
+                        <span class="tag">Kvalitātes kontrole</span>
+                        <span class="tag">Ražošanas vadība</span>
+                        <span class="tag">Karjera: pārtikas tehnologs</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Facilities -->
+        <section>
+            <div class="container">
+                <h2 class="section-title">Mācību infrastruktūra</h2>
+                <p class="section-subtitle">Mūsdienīgas laboratorijas un aprīkojums praktiskai apmācībai.</p>
+                <div class="features-row">
+                    <div class="feature-block">
+                        <div class="feature-icon">🔩</div>
+                        <h4>Metālapstrādes laboratorijas</h4>
+                        <p>Aprīkotas ar CNC iekārtām un moderniem metālapstrādes instrumentiem.</p>
+                    </div>
+                    <div class="feature-block">
+                        <div class="feature-icon">🥽</div>
+                        <h4>VR apmācību vide</h4>
+                        <p>Virtuālās realitātes tehnoloģijas drošai praktisko iemaņu apguvei.</p>
+                    </div>
+                    <div class="feature-block">
+                        <div class="feature-icon">🛠️</div>
+                        <h4>Praktiskās darbnīcas</h4>
+                        <p>Pilnībā aprīkotas darbnīcas reālu darba apstākļu simulācijai.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Opportunities -->
+        <section class="section-gray">
+            <div class="container">
+                <h2 class="section-title">Studentu iespējas</h2>
+                <div class="features-row">
+                    <div class="feature-block">
+                        <div class="feature-icon">✈️</div>
+                        <h4>Erasmus+ programmas</h4>
+                        <p>Starptautiskas prakses iespējas un mobilitāte Eiropas valstīs.</p>
+                    </div>
+                    <div class="feature-block">
+                        <div class="feature-icon">🏅</div>
+                        <h4>Profesionālie konkursi</h4>
+                        <p>Dalība SkillsLatvia un citos konkursos savas jomas pilnveidei.</p>
+                    </div>
+                    <div class="feature-block">
+                        <div class="feature-icon">🤝</div>
+                        <h4>Prakses vietas</h4>
+                        <p>Cieša sadarbība ar darba devējiem, nodrošinot prakses iespējas jau mācību laikā.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admission -->
+        <section>
+            <div class="container">
+                <h2 class="section-title">Uzņemšana</h2>
+                <p class="section-subtitle">Viss, kas jāzina par iestāšanos.</p>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;">
+                    <div class="card">
+                        <h3>📋 Prasības</h3>
+                        <p>Pamatizglītība (9 klases) vai vidējā izglītība atkarībā no programmas līmeņa.</p>
+                    </div>
+                    <div class="card">
+                        <h3>📝 Pieteikšanās</h3>
+                        <p>Elektroniski caur centralizēto uzņemšanas sistēmu vai klātienē skolā.</p>
+                    </div>
+                    <div class="card">
+                        <h3>📅 Termiņi</h3>
+                        <p>Uzņemšana notiek vasarā — precīzi datumi tiek publicēti katru gadu maijā.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div>
+                        <h4>Valmieras tehnikums</h4>
+                        <p>Profesionālā izglītība nākotnei — praktiskas iemaņas, reālas karjeras iespējas.</p>
+                    </div>
+                    <div>
+                        <h4>Ātrās saites</h4>
+                        <a onclick="navigateTo('home')">Sākums</a>
+                        <a onclick="navigateTo('info')">Programmas</a>
+                        <a onclick="navigateTo('contact')">Kontakti</a>
+                    </div>
+                    <div>
+                        <h4>Kontakti</h4>
+                        <p>📍 Vadu iela 3, Valmiera, LV-4201</p>
+                        <p>📞 +371 29009990</p>
+                        <p>✉️ skola@valmierastehnikums.lv</p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    &copy; 2026 Valmieras tehnikums. Visas tiesības aizsargātas.
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== CONTACT PAGE ==================== -->
+    <div class="page" id="page-contact">
+        <section class="info-hero">
+            <div class="container">
+                <span class="section-label">Kontakti</span>
+                <h1>Sazinies ar mums</h1>
+                <p>Mēs esam šeit, lai atbildētu uz taviem jautājumiem.</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="contact-grid">
+                    <div>
+                        <h2 class="section-title" style="font-size:1.8rem;">Kontaktinformācija</h2>
+                        <div class="contact-info-block">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <h4>Adrese</h4>
+                                <p>Vadu iela 3, Valmiera, LV-4201</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-block">
+                            <div class="contact-icon">📞</div>
+                            <div>
+                                <h4>Tālrunis</h4>
+                                <p>+371 29009990</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-block">
+                            <div class="contact-icon">✉️</div>
+                            <div>
+                                <h4>E-pasts</h4>
+                                <p>skola@valmierastehnikums.lv</p>
+                            </div>
+                        </div>
+                        <div class="working-hours">
+                            🕐 Darba laiks: Pirmdiena – Piektdiena, 08:00–16:30
+                        </div>
+                        <div class="map-container">
+                            <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2132.123456789!2d25.4260!3d57.5380!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTfCsDMyJzE2LjgiTiAyNcKwMjUnMzMuNiJF!5e0!3m2!1slv!2slv!4v1700000000000"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Valmieras tehnikums karte">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form" id="contactForm">
+                    <h3>Raksti mums</h3>
+                    <div class="form-group">
+                        <label for="name">Vārds</label>
+                        <input type="text" id="name" placeholder="Tavs vārds" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-pasts</label>
+                        <input type="email" id="email" placeholder="Tavs e-pasts" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Ziņojums</label>
+                        <textarea id="message" placeholder="Tavs jautājums vai ziņojums..." required></textarea>
+                    </div>
+                    <button class="btn btn-primary" onclick="submitForm()">Sūtīt ziņojumu</button>
+                    <div class="form-success" id="formSuccess">✅ Paldies! Tavs ziņojums ir nosūtīts. Mēs atbildēsim tuvāko dienu laikā.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>Valmieras tehnikums</h4>
+                    <p>Profesionālā izglītība nākotnei — praktiskas iemaņas, reālas karjeras iespējas.</p>
+                </div>
+                <div>
+                    <h4>Ātrās saites</h4>
+                    <a onclick="navigateTo('home')">Sākums</a>
+                    <a onclick="navigateTo('info')">Programmas</a>
+                    <a onclick="navigateTo('contact')">Kontakti</a>
+                </div>
+                <div>
+                    <h4>Kontakti</h4>
+                    <p>📍 Vadu iela 3, Valmiera, LV-4201</p>
+                    <p>📞 +371 29009990</p>
+                    <p>✉️ skola@valmierastehnikums.lv</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Valmieras tehnikums. Visas tiesības aizsargātas.
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script>
+    // --- Navigation ---
+    const navbar = document.getElementById('navbar');
+    const navLinks = document.getElementById('navLinks');
+    const hamburger = document.getElementById('hamburger');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+    const allNavLinks = document.querySelectorAll('.nav-links a[data-page]');
+
+    // Scroll effect
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 30) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // Mobile menu toggle
+    hamburger.addEventListener('click', () => {
+        const isOpen = navLinks.classList.contains('open');
+        if (isOpen) {
+            closeMobileMenu();
+        } else {
+            navLinks.classList.add('open');
+            hamburger.classList.add('active');
+            mobileOverlay.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+    });
+
+    mobileOverlay.addEventListener('click', closeMobileMenu);
+
+    function closeMobileMenu() {
+        navLinks.classList.remove('open');
+        hamburger.classList.remove('active');
+        mobileOverlay.classList.remove('show');
+        document.body.style.overflow = '';
+    }
+
+    // --- Page Navigation (SPA) ---
+    function navigateTo(pageName) {
+        // Hide all pages
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        // Show target page
+        const targetPage = document.getElementById('page-' + pageName);
+        if (targetPage) {
+            targetPage.classList.add('active');
+            // Re-trigger animation
+            targetPage.style.animation = 'none';
+            targetPage.offsetHeight;
+            targetPage.style.animation = 'fadeSlideIn 0.45s ease forwards';
+        }
+
+        // Update nav active state
+        allNavLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('data-page') === pageName) {
+                link.classList.add('active');
+            }
+        });
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Close mobile menu
+        closeMobileMenu();
+    }
+
+    // Nav link clicks
+    allNavLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const page = link.getAttribute('data-page');
+            if (page) navigateTo(page);
+        });
+    });
+
+    // --- Contact Form ---
+    function submitForm() {
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+        const successEl = document.getElementById('formSuccess');
+
+        if (!name || !email || !message) {
+            alert('Lūdzu, aizpildi visus laukus!');
+            return;
+        }
+
+        if (!isValidEmail(email)) {
+            alert('Lūdzu, ievadi derīgu e-pasta adresi!');
+            return;
+        }
+
+        // Simulate submission
+        successEl.classList.add('show');
+        document.getElementById('name').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('message').value = '';
+
+        // Hide success message after 4 seconds
+        setTimeout(() => {
+            successEl.classList.remove('show');
+        }, 4000);
+    }
+
+    function isValidEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+
+    // Enter key submission
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && document.activeElement && document.activeElement.closest('#contactForm')) {
+            const focused = document.activeElement;
+            if (focused.tagName === 'INPUT' || focused.tagName === 'TEXTAREA') {
+                const formGroups = document.querySelectorAll('#contactForm .form-group input, #contactForm .form-group textarea');
+                const inputs = Array.from(formGroups);
+                const idx = inputs.indexOf(focused);
+                if (idx < inputs.length - 1 && focused.tagName !== 'TEXTAREA') {
+                    inputs[idx + 1].focus();
+                    e.preventDefault();
+                } else if (focused.tagName === 'TEXTAREA' && !e.shiftKey) {
+                    e.preventDefault();
+                    submitForm();
+                }
+            }
+        }
+    });
+
+    // --- Initial state ---
+    // Ensure home page is visible on load
+    document.getElementById('page-home').classList.add('active');
+</script>
+</body>
+</html>
